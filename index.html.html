@@ -2,2240 +2,1000 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0f">
-<title>Motohemen - Filo Yönetim Sistemi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaka Dedektörü</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #ff6b1a;
-    --primary-glow: rgba(255,107,26,0.4);
-    --primary-soft: rgba(255,107,26,0.15);
-    --secondary: #1a8cff;
-    --secondary-glow: rgba(26,140,255,0.3);
-    --accent: #00e5c3;
-    --bg-deep: #06060f;
-    --bg-base: #0c0c1a;
-    --bg-card: rgba(255,255,255,0.04);
-    --bg-card-hover: rgba(255,255,255,0.07);
-    --border: rgba(255,255,255,0.08);
-    --border-bright: rgba(255,107,26,0.3);
-    --text-primary: #f0f0ff;
-    --text-secondary: rgba(240,240,255,0.55);
-    --text-muted: rgba(240,240,255,0.3);
-    --success: #00e5a0;
-    --warning: #ffc23d;
-    --danger: #ff4d6a;
-    --migros: #ff6b1a;
-    --pakettaxi: #a855f7;
-    --radius: 16px;
-    --radius-sm: 10px;
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a28;
+    --border: #2a2a40;
+    --accent: #00f5a0;
+    --accent2: #00d4ff;
+    --red: #ff4466;
+    --yellow: #ffd700;
+    --text: #e8e8ff;
+    --muted: #6b6b9a;
+    --glow: 0 0 40px rgba(0, 245, 160, 0.15);
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
   body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg-deep);
-    color: var(--text-primary);
+    background: var(--bg);
+    font-family: 'Syne', sans-serif;
+    color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
-
-  /* ─── ANIMATED BACKGROUND ─── */
-  .bg-canvas {
+  /* Grid background */
+  body::before {
+    content: '';
     position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .bg-canvas::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255,107,26,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(26,140,255,0.10) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,229,195,0.05) 0%, transparent 70%);
-    animation: bgShift 12s ease-in-out infinite alternate;
-  }
-
-  .bg-canvas::after {
-    content: '';
-    position: absolute;
     inset: 0;
     background-image:
-      radial-gradient(circle, rgba(255,255,255,0.015) 1px, transparent 1px);
+      linear-gradient(rgba(0,245,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,0.03) 1px, transparent 1px);
     background-size: 40px 40px;
-  }
-
-  .bg-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    animation: orbFloat 8s ease-in-out infinite;
-  }
-
-  .bg-orb-1 {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(255,107,26,0.15), transparent 70%);
-    top: -150px; left: -100px;
-    animation-delay: 0s;
-  }
-
-  .bg-orb-2 {
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(26,140,255,0.12), transparent 70%);
-    bottom: -100px; right: -100px;
-    animation-delay: -4s;
-  }
-
-  .bg-orb-3 {
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(168,85,247,0.10), transparent 70%);
-    top: 50%; left: 50%;
-    transform: translate(-50%,-50%);
-    animation-delay: -2s;
-  }
-
-  @keyframes bgShift {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0.7; transform: scale(1.05); }
-  }
-
-  @keyframes orbFloat {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-30px) scale(1.05); }
-  }
-
-  /* ─── NOISE TEXTURE ─── */
-  .noise-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
     pointer-events: none;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
+    z-index: 0;
   }
-
-  /* ─── APP WRAPPER ─── */
-  #app { position: relative; z-index: 2; min-height: 100vh; }
-
-  /* ─── SPLASH SCREEN ─── */
-  #splash {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-deep);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  #splash.hidden {
-    opacity: 0;
-    transform: scale(1.05);
-    pointer-events: none;
-  }
-
-  .splash-logo {
+  .container {
     position: relative;
-    margin-bottom: 32px;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
   }
-
-  .splash-logo-ring {
-    width: 100px; height: 100px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    background: linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box,
-                linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    animation: splashPulse 2s ease-in-out infinite;
-    box-shadow: 0 0 40px var(--primary-glow), 0 0 80px rgba(255,107,26,0.1);
-  }
-
-  .splash-ring-anim {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid var(--primary);
-    opacity: 0;
-    animation: splashRing 2s ease-out infinite;
-  }
-
-  .splash-ring-anim:nth-child(2) { animation-delay: 0.4s; }
-  .splash-ring-anim:nth-child(3) { animation-delay: 0.8s; }
-
-  @keyframes splashPulse {
-    0%, 100% { box-shadow: 0 0 40px var(--primary-glow), 0 0 80px rgba(255,107,26,0.1); }
-    50% { box-shadow: 0 0 60px var(--primary-glow), 0 0 120px rgba(255,107,26,0.15); }
-  }
-
-  @keyframes splashRing {
-    0% { transform: scale(1); opacity: 0.6; }
-    100% { transform: scale(1.8); opacity: 0; }
-  }
-
-  .splash-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    background: linear-gradient(135deg, var(--primary) 0%, #ff9a5c 50%, var(--secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .splash-sub {
-    font-size: 13px;
-    color: var(--text-secondary);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
-
-  .splash-loader {
-    margin-top: 48px;
-    width: 160px;
-    height: 3px;
-    background: var(--border);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .splash-loader-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    border-radius: 99px;
-    animation: splashLoad 2s ease-in-out forwards;
-    box-shadow: 0 0 10px var(--primary-glow);
-  }
-
-  @keyframes splashLoad {
-    0% { width: 0%; }
-    100% { width: 100%; }
-  }
-
-  /* ─── SCREEN MANAGEMENT ─── */
-  .screen { display: none; min-height: 100vh; }
-  .screen.active { display: flex; flex-direction: column; }
-
-  /* ─── LOGIN SCREEN ─── */
-  #login-screen {
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-
-  .login-container {
-    width: 100%;
-    max-width: 400px;
-    animation: fadeInUp 0.6s ease forwards;
-  }
-
-  .login-header {
+  /* Header */
+  .header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
   }
-
-  .login-badge {
+  .badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 20px;
-    background: var(--primary-soft);
-    border: 1px solid var(--border-bright);
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--primary);
-    letter-spacing: 1px;
+    background: rgba(0,245,160,0.08);
+    border: 1px solid rgba(0,245,160,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
-
-  .login-logo-icon {
-    width: 80px; height: 80px;
-    margin: 0 auto 20px;
-    background: linear-gradient(135deg, var(--primary), #ff9a5c);
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    box-shadow: 0 8px 32px var(--primary-glow), 0 0 0 1px rgba(255,107,26,0.2);
-    position: relative;
-  }
-
-  .login-logo-icon::after {
+  .badge::before {
     content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: 25px;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    z-index: -1;
-    opacity: 0.5;
-    filter: blur(12px);
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
   }
-
-  .login-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 56px);
     font-weight: 800;
-    letter-spacing: -0.5px;
-    color: var(--text-primary);
-  }
-
-  .login-title span {
-    background: linear-gradient(135deg, var(--primary), #ff9a5c);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
   }
 
-  .login-subtitle {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-top: 8px;
-  }
-
-  .login-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 32px;
-    backdrop-filter: blur(20px);
+  /* Upload Zone */
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    background: var(--surface);
+    margin-bottom: 32px;
   }
-
-  .login-card::before {
-    content: '';
+  .upload-area:hover, .upload-area.dragover {
+    border-color: var(--accent);
+    background: rgba(0,245,160,0.04);
+    box-shadow: var(--glow);
+  }
+  .upload-area input[type="file"] {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,107,26,0.5), transparent);
-  }
-
-  .role-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  .role-btn {
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
+    inset: 0;
+    opacity: 0;
     cursor: pointer;
-    transition: all 0.2s ease;
+    width: 100%;
+    height: 100%;
+  }
+  .upload-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, rgba(0,245,160,0.15), rgba(0,212,255,0.15));
+    border-radius: 16px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    font-size: 28px;
   }
-
-  .role-btn .role-icon { font-size: 20px; }
-
-  .role-btn.active {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary);
-    box-shadow: 0 0 20px rgba(255,107,26,0.1);
-  }
-
-  .form-group { margin-bottom: 16px; }
-
-  .form-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+  .upload-title {
+    font-size: 18px;
+    font-weight: 700;
     margin-bottom: 8px;
   }
+  .upload-sub {
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-  .form-input {
-    width: 100%;
-    padding: 14px 16px;
-    background: rgba(255,255,255,0.05);
+  /* Preview */
+  #preview-section {
+    display: none;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  #preview-section.active { display: grid; grid-template-columns: 1fr 1fr; }
+  @media(max-width: 640px) { #preview-section.active { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    transition: all 0.2s ease;
-    outline: none;
+    border-radius: 16px;
+    overflow: hidden;
   }
-
-  .form-input:focus {
-    border-color: var(--primary);
-    background: rgba(255,107,26,0.05);
-    box-shadow: 0 0 0 3px rgba(255,107,26,0.1);
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-
-  .form-input::placeholder { color: var(--text-muted); }
-
-  .btn-primary {
+  .card-header span { color: var(--accent); }
+  #original-canvas, #plate-canvas {
     width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, var(--primary) 0%, #ff8a40 100%);
+    display: block;
+    background: #000;
+  }
+
+  /* Analyze Button */
+  .btn-analyze {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
     border: none;
-    border-radius: var(--radius-sm);
-    color: white;
+    border-radius: 14px;
     font-family: 'Syne', sans-serif;
     font-size: 16px;
     font-weight: 700;
+    color: #000;
     cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    margin-top: 8px;
-    letter-spacing: 0.3px;
-    box-shadow: 0 4px 20px var(--primary-glow);
-  }
-
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 30px var(--primary-glow);
-  }
-
-  .btn-primary:hover::before { opacity: 1; }
-  .btn-primary:active { transform: translateY(0); }
-
-  .login-hint {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12px;
-    color: var(--text-muted);
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-  }
-
-  /* ─── MAIN APP ─── */
-  #main-app {
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  /* ─── TOP BAR ─── */
-  .topbar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 16px 20px;
-    background: rgba(6,6,15,0.85);
-    backdrop-filter: blur(24px);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .topbar::after {
-    content: '';
-    position: absolute;
-    bottom: -1px; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,107,26,0.3), transparent);
-  }
-
-  .topbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .topbar-icon {
-    width: 36px; height: 36px;
-    background: linear-gradient(135deg, var(--primary), #ff8a40);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    box-shadow: 0 2px 12px var(--primary-glow);
-  }
-
-  .topbar-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-  }
-
-  .topbar-name span {
-    background: linear-gradient(135deg, var(--primary), #ff9a5c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .topbar-notif {
-    width: 38px; height: 38px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg-card);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.2s;
-  }
-
-  .topbar-notif:hover { border-color: var(--primary); background: var(--primary-soft); }
-
-  .notif-dot {
-    position: absolute;
-    top: 6px; right: 6px;
-    width: 8px; height: 8px;
-    background: var(--danger);
-    border-radius: 50%;
-    border: 2px solid var(--bg-deep);
-  }
-
-  .topbar-avatar {
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 12px var(--primary-glow);
-  }
-
-  /* ─── BOTTOM NAV ─── */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(6,6,15,0.92);
-    backdrop-filter: blur(24px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    padding: 10px 0 env(safe-area-inset-bottom, 10px);
-  }
-
-  .nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 0;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-  }
-
-  .nav-icon {
-    font-size: 22px;
-    transition: transform 0.2s;
-  }
-
-  .nav-label {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.3px;
-    transition: color 0.2s;
-  }
-
-  .nav-item.active .nav-label { color: var(--primary); }
-  .nav-item.active .nav-icon { transform: scale(1.1); }
-
-  .nav-item.active::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%; transform: translateX(-50%);
-    width: 32px; height: 2px;
-    background: linear-gradient(90deg, var(--primary), #ff9a5c);
-    border-radius: 0 0 99px 99px;
-    box-shadow: 0 2px 8px var(--primary-glow);
-  }
-
-  /* ─── CONTENT ─── */
-  .content {
-    padding: 80px 16px 90px;
-    flex: 1;
-  }
-
-  /* ─── PAGE ─── */
-  .page { display: none; }
-  .page.active { display: block; animation: fadeInUp 0.4s ease; }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ─── SECTION TITLE ─── */
-  .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-
-  .section-title span {
-    background: linear-gradient(135deg, var(--primary), #ff9a5c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .section-badge {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 99px;
-    letter-spacing: 0.5px;
-  }
-
-  /* ─── STAT CARDS ─── */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  .stat-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.2s ease;
-    cursor: default;
-  }
-
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    transition: opacity 0.2s;
-  }
-
-  .stat-card.orange::before { background: linear-gradient(90deg, transparent, var(--primary), transparent); }
-  .stat-card.blue::before { background: linear-gradient(90deg, transparent, var(--secondary), transparent); }
-  .stat-card.green::before { background: linear-gradient(90deg, transparent, var(--success), transparent); }
-  .stat-card.purple::before { background: linear-gradient(90deg, transparent, var(--pakettaxi), transparent); }
-
-  .stat-card:hover {
-    background: var(--bg-card-hover);
-    border-color: rgba(255,255,255,0.12);
-    transform: translateY(-2px);
-  }
-
-  .stat-card-icon {
-    width: 42px; height: 42px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    margin-bottom: 14px;
-  }
-
-  .stat-card.orange .stat-card-icon { background: rgba(255,107,26,0.15); }
-  .stat-card.blue .stat-card-icon { background: rgba(26,140,255,0.15); }
-  .stat-card.green .stat-card-icon { background: rgba(0,229,160,0.15); }
-  .stat-card.purple .stat-card-icon { background: rgba(168,85,247,0.15); }
-
-  .stat-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-card.orange .stat-value { color: var(--primary); }
-  .stat-card.blue .stat-value { color: var(--secondary); }
-  .stat-card.green .stat-value { color: var(--success); }
-  .stat-card.purple .stat-value { color: var(--pakettaxi); }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .stat-trend {
-    position: absolute;
-    top: 14px; right: 14px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 7px;
-    border-radius: 99px;
-  }
-
-  .stat-trend.up { background: rgba(0,229,160,0.15); color: var(--success); }
-  .stat-trend.warn { background: rgba(255,194,61,0.15); color: var(--warning); }
-
-  /* ─── CARD ─── */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.2s;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-  }
-
-  .card:hover {
-    background: var(--bg-card-hover);
-    border-color: rgba(255,255,255,0.12);
-  }
-
-  /* ─── OPERATION CARDS ─── */
-  .op-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  .op-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 16px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-card);
-  }
-
-  .op-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .op-card.migros::before { background: radial-gradient(ellipse at top left, rgba(255,107,26,0.12), transparent); }
-  .op-card.pakettaxi::before { background: radial-gradient(ellipse at top left, rgba(168,85,247,0.12), transparent); }
-
-  .op-card:hover { transform: translateY(-2px); }
-  .op-card:hover::before { opacity: 1; }
-
-  .op-card.migros:hover { border-color: rgba(255,107,26,0.3); }
-  .op-card.pakettaxi:hover { border-color: rgba(168,85,247,0.3); }
-
-  .op-card-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .op-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .op-dot.migros { background: var(--migros); box-shadow: 0 0 8px rgba(255,107,26,0.5); }
-  .op-dot.pakettaxi { background: var(--pakettaxi); box-shadow: 0 0 8px rgba(168,85,247,0.5); }
-
-  .op-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-  }
-
-  .op-stat-big {
-    font-family: 'Syne', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1;
-    margin-bottom: 2px;
-  }
-
-  .op-card.migros .op-stat-big { color: var(--migros); }
-  .op-card.pakettaxi .op-stat-big { color: var(--pakettaxi); }
-
-  .op-stat-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-
-  /* ─── MOTOR LIST ─── */
-  .motor-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    transition: all 0.2s;
-  }
-
-  .motor-item:last-child { border-bottom: none; }
-
-  .motor-avatar {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-    position: relative;
-  }
-
-  .motor-avatar.kiralık { background: rgba(26,140,255,0.15); }
-  .motor-avatar.kurye { background: rgba(255,107,26,0.15); }
-
-  .motor-info { flex: 1; min-width: 0; }
-
-  .motor-plate {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-  }
-
-  .motor-driver {
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .motor-status {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-  }
-
-  .status-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 99px;
-    white-space: nowrap;
-  }
-
-  .status-tag.active { background: rgba(0,229,160,0.15); color: var(--success); }
-  .status-tag.warn { background: rgba(255,194,61,0.15); color: var(--warning); }
-  .status-tag.danger { background: rgba(255,77,106,0.15); color: var(--danger); }
-  .status-tag.idle { background: rgba(255,255,255,0.06); color: var(--text-muted); }
-
-  .motor-km {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* ─── PROGRESS BAR ─── */
-  .progress-wrap {
-    margin-top: 6px;
-  }
-
-  .progress-bar {
-    height: 4px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    border-radius: 99px;
-    transition: width 0.6s ease;
-  }
-
-  .progress-fill.green { background: linear-gradient(90deg, var(--success), #00e5c3); }
-  .progress-fill.orange { background: linear-gradient(90deg, var(--warning), var(--primary)); }
-  .progress-fill.red { background: linear-gradient(90deg, var(--danger), #ff6b8a); }
-
-  /* ─── KM INPUT ─── */
-  .km-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px 24px;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .km-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-  }
-
-  .km-display {
-    text-align: center;
-    margin: 24px 0;
-  }
-
-  .km-current {
-    font-family: 'Syne', sans-serif;
-    font-size: 52px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    background: linear-gradient(135deg, var(--primary), #ff9a5c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
-  }
-
-  .km-unit {
-    font-size: 18px;
-    color: var(--text-secondary);
-    font-weight: 500;
-    margin-left: 4px;
-  }
-
-  .km-sub {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
-
-  .km-input-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .km-input-row .form-input {
-    flex: 1;
-    text-align: center;
-    font-family: 'Syne', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-  }
-
-  .btn-secondary {
-    padding: 14px 20px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .btn-secondary:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.15); }
-
-  /* ─── HEALTH SURVEY ─── */
-  .survey-item {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 10px;
-    transition: all 0.2s;
-  }
-
-  .survey-item:hover { border-color: rgba(255,255,255,0.12); }
-
-  .survey-q {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
-
-  .survey-btns {
-    display: flex;
-    gap: 8px;
-  }
-
-  .survey-btn {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .survey-btn.yes.selected { background: rgba(0,229,160,0.15); border-color: var(--success); color: var(--success); }
-  .survey-btn.no.selected { background: rgba(255,77,106,0.15); border-color: var(--danger); color: var(--danger); }
-
-  /* ─── ALERT ITEMS ─── */
-  .alert-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 8px;
-    border: 1px solid transparent;
-    transition: all 0.2s;
-  }
-
-  .alert-item.danger { background: rgba(255,77,106,0.08); border-color: rgba(255,77,106,0.2); }
-  .alert-item.warning { background: rgba(255,194,61,0.08); border-color: rgba(255,194,61,0.2); }
-  .alert-item.info { background: rgba(26,140,255,0.08); border-color: rgba(26,140,255,0.2); }
-
-  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-
-  .alert-content { flex: 1; min-width: 0; }
-
-  .alert-title {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-
-  .alert-item.danger .alert-title { color: var(--danger); }
-  .alert-item.warning .alert-title { color: var(--warning); }
-  .alert-item.info .alert-title { color: var(--secondary); }
-
-  .alert-desc {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  .alert-time {
-    font-size: 10px;
-    color: var(--text-muted);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  /* ─── ADMIN TABS ─── */
-  .admin-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-
-  .admin-tabs::-webkit-scrollbar { display: none; }
-
-  .admin-tab {
-    padding: 8px 16px;
-    border: 1px solid var(--border);
-    border-radius: 99px;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .admin-tab.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: white;
-    box-shadow: 0 2px 12px var(--primary-glow);
-  }
-
-  /* ─── ADMIN MGMT CARDS ─── */
-  .mgmt-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    transition: all 0.2s;
-  }
-
-  .mgmt-card:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.1); }
-
-  .mgmt-avatar {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    font-weight: 700;
-    flex-shrink: 0;
-    font-family: 'Syne', sans-serif;
-  }
-
-  .mgmt-info { flex: 1; min-width: 0; }
-
-  .mgmt-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    margin-bottom: 3px;
-  }
-
-  .mgmt-meta {
-    font-size: 12px;
-    color: var(--text-secondary);
-  }
-
-  .mgmt-actions {
-    display: flex;
-    gap: 6px;
-  }
-
-  .mgmt-btn {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    color: var(--text-secondary);
-  }
-
-  .mgmt-btn:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.15); color: var(--text-primary); }
-  .mgmt-btn.delete:hover { background: rgba(255,77,106,0.15); border-color: rgba(255,77,106,0.3); color: var(--danger); }
-
-  /* ─── FAB ─── */
-  .fab {
-    position: fixed;
-    bottom: 80px; right: 20px;
-    z-index: 99;
-    width: 52px; height: 52px;
-    background: linear-gradient(135deg, var(--primary), #ff8a40);
-    border: none;
-    border-radius: 16px;
-    color: white;
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 20px var(--primary-glow);
-    transition: all 0.2s ease;
-  }
-
-  .fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px var(--primary-glow); }
-  .fab:active { transform: scale(0.95); }
-
-  /* ─── PROFILE ─── */
-  .profile-hero {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px 24px;
-    margin-bottom: 16px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .profile-hero::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 80px;
-    background: linear-gradient(135deg, rgba(255,107,26,0.08), rgba(26,140,255,0.08));
-  }
-
-  .profile-avatar-big {
-    width: 80px; height: 80px;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 32px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    margin: 0 auto 16px;
-    position: relative;
-    box-shadow: 0 4px 20px var(--primary-glow);
-  }
-
-  .profile-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 4px;
-  }
-
-  .profile-role-tag {
-    display: inline-block;
-    padding: 4px 14px;
-    background: var(--primary-soft);
-    border: 1px solid var(--border-bright);
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--primary);
-    letter-spacing: 0.5px;
-  }
-
-  .profile-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-top: 20px;
-  }
-
-  .profile-stat {
-    background: var(--bg-base);
-    padding: 14px 8px;
-    text-align: center;
-  }
-
-  .profile-stat-val {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -0.5px;
-  }
-
-  .profile-stat-lbl {
-    font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 2px;
-    font-weight: 500;
-  }
-
-  /* ─── SETTINGS ─── */
-  .settings-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .settings-item:last-child { border-bottom: none; }
-
-  .settings-icon {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .settings-text { flex: 1; }
-  .settings-label { font-size: 15px; font-weight: 500; }
-  .settings-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-
-  .settings-arrow {
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-
-  /* ─── TOAST ─── */
-  #toast {
-    position: fixed;
-    bottom: 90px; left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    z-index: 999;
-    background: rgba(20,20,35,0.95);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 20px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-primary);
-    opacity: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     transition: all 0.3s ease;
-    white-space: nowrap;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    margin-bottom: 32px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-analyze::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-analyze:hover::before { opacity: 1; }
+  .btn-analyze:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,160,0.3); }
+  .btn-analyze.active { display: block; }
+  .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Result */
+  #result-section { display: none; }
+  #result-section.active { display: block; }
+
+  .result-card {
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card.original {
+    background: linear-gradient(135deg, rgba(0,245,160,0.08), rgba(0,212,255,0.08));
+    border: 1px solid rgba(0,245,160,0.3);
+  }
+  .result-card.fake {
+    background: linear-gradient(135deg, rgba(255,68,102,0.08), rgba(255,120,50,0.08));
+    border: 1px solid rgba(255,68,102,0.3);
+  }
+  .result-card.uncertain {
+    background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,165,0,0.08));
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+  .result-verdict {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .verdict-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .original .verdict-icon { background: rgba(0,245,160,0.15); }
+  .fake .verdict-icon { background: rgba(255,68,102,0.15); }
+  .uncertain .verdict-icon { background: rgba(255,215,0,0.15); }
+  .verdict-label {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .original .verdict-label { color: var(--accent); }
+  .fake .verdict-label { color: var(--red); }
+  .uncertain .verdict-label { color: var(--yellow); }
+  .verdict-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
-  #toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  /* Score bar */
+  .score-section { margin-bottom: 24px; }
+  .score-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
   }
+  .score-pct {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .original .score-pct { color: var(--accent); }
+  .fake .score-pct { color: var(--red); }
+  .uncertain .score-pct { color: var(--yellow); }
+  .score-bar-bg {
+    height: 8px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .original .score-bar-fill { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .fake .score-bar-fill { background: linear-gradient(90deg, var(--red), #ff8866); }
+  .uncertain .score-bar-fill { background: linear-gradient(90deg, var(--yellow), orange); }
 
-  /* ─── SCROLLBAR ─── */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+  /* Metrics Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .metric-item {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .metric-name {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .metric-val {
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .metric-val.good { color: var(--accent); }
+  .metric-val.bad { color: var(--red); }
+  .metric-val.warn { color: var(--yellow); }
 
-  /* ─── CHIP TAGS ─── */
-  .chip {
+  /* Analysis Log */
+  .analysis-log {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .log-line { display: flex; gap: 12px; }
+  .log-time { color: var(--muted); flex-shrink: 0; }
+  .log-ok { color: var(--accent); }
+  .log-warn { color: var(--yellow); }
+  .log-err { color: var(--red); }
+
+  /* Plate Detected Box */
+  .plate-box {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 10px;
-    border-radius: 99px;
-    font-size: 11px;
+    gap: 12px;
+    background: rgba(0,0,0,0.4);
+    border: 2px solid;
+    border-radius: 12px;
+    padding: 14px 24px;
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .original .plate-box { border-color: var(--accent); }
+  .fake .plate-box { border-color: var(--red); }
+  .uncertain .plate-box { border-color: var(--yellow); }
+  .plate-box .plate-text {
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.15em;
+  }
+  .plate-box .plate-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
 
-  .chip.kiralık { background: rgba(26,140,255,0.15); color: var(--secondary); border: 1px solid rgba(26,140,255,0.2); }
-  .chip.kurye { background: rgba(255,107,26,0.15); color: var(--primary); border: 1px solid rgba(255,107,26,0.2); }
-
-  /* ─── DIVIDER ─── */
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-    margin: 20px 0;
-  }
-
-  /* ─── EMPTY STATE ─── */
-  .empty-state {
+  /* Loading */
+  .loading {
+    display: none;
     text-align: center;
-    padding: 40px 20px;
-    color: var(--text-muted);
+    padding: 48px;
+  }
+  .loading.active { display: block; }
+  .spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .loading-step {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    min-height: 18px;
   }
 
-  .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
-  .empty-text { font-size: 14px; font-weight: 500; }
+  /* Reset btn */
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* Plate region highlight */
+  .plate-region-info {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+  }
 </style>
 </head>
 <body>
+<div class="container">
 
-<!-- ─── BACKGROUND ─── -->
-<div class="bg-canvas">
-  <div class="bg-orb bg-orb-1"></div>
-  <div class="bg-orb bg-orb-2"></div>
-  <div class="bg-orb bg-orb-3"></div>
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">AI Plate Inspector v2.1</div>
+    <h1>Plaka Orijinallik<br>Dedektörü</h1>
+    <p class="subtitle">Fotoğraf yükleyin — sistem plakanın gerçek mi yoksa uygulama kaynaklı (APP) mı olduğunu analiz etsin.</p>
+  </div>
+
+  <!-- Upload -->
+  <div class="upload-area" id="upload-area">
+    <input type="file" id="file-input" accept="image/*">
+    <div class="upload-icon">📷</div>
+    <div class="upload-title">Fotoğraf Yükleyin</div>
+    <div class="upload-sub">PNG, JPG, WEBP — max 20MB · Sürükle & Bırak</div>
+  </div>
+
+  <!-- Preview -->
+  <div id="preview-section">
+    <div class="card">
+      <div class="card-header">🖼 <span>Orijinal Görüntü</span></div>
+      <canvas id="original-canvas"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-header">🔍 <span>Tespit Edilen Plaka</span></div>
+      <canvas id="plate-canvas"></canvas>
+      <div class="plate-region-info" id="plate-region-info">Plaka bölgesi aranıyor...</div>
+    </div>
+  </div>
+
+  <!-- Analyze Button -->
+  <button class="btn-analyze" id="btn-analyze" onclick="runAnalysis()">
+    ⚡ Analizi Başlat
+  </button>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">Görüntü işleniyor...</div>
+    <div class="loading-step" id="loading-step"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="result-section">
+    <div class="result-card" id="result-card">
+      <div class="result-verdict">
+        <div class="verdict-icon" id="verdict-icon">🔍</div>
+        <div>
+          <div class="verdict-label" id="verdict-label">Analiz Sonucu</div>
+          <div class="verdict-title" id="verdict-title">—</div>
+        </div>
+      </div>
+      <div id="plate-box-wrapper"></div>
+      <div class="score-section">
+        <div class="score-label">
+          <span id="score-label-text">Güven Skoru</span>
+          <span class="score-pct" id="score-pct">0%</span>
+        </div>
+        <div class="score-bar-bg">
+          <div class="score-bar-fill" id="score-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="metrics-grid" id="metrics-grid"></div>
+      <div class="analysis-log" id="analysis-log"></div>
+    </div>
+    <button class="btn-reset" onclick="resetAll()">↩ Yeni Fotoğraf Yükle</button>
+  </div>
+
 </div>
-<div class="noise-overlay"></div>
-
-<!-- ─── TOAST ─── -->
-<div id="toast"></div>
-
-<!-- ─── SPLASH ─── -->
-<div id="splash">
-  <div class="splash-logo">
-    <div class="splash-ring-anim"></div>
-    <div class="splash-ring-anim"></div>
-    <div class="splash-ring-anim"></div>
-    <div class="splash-logo-ring">🏍️</div>
-  </div>
-  <div style="text-align:center">
-    <div class="splash-title">motohemen</div>
-    <div class="splash-sub">Filo Yönetim Sistemi</div>
-  </div>
-  <div class="splash-loader">
-    <div class="splash-loader-bar"></div>
-  </div>
-</div>
-
-<!-- ─── APP ─── -->
-<div id="app">
-
-  <!-- ─── LOGIN ─── -->
-  <div id="login-screen" class="screen">
-    <div class="login-container">
-      <div class="login-header">
-        <div class="login-badge">🏍️ v2.0</div>
-        <div class="login-logo-icon">🏍️</div>
-        <div class="login-title">moto<span>hemen</span></div>
-        <div class="login-subtitle">Filo Yönetim Sistemine Giriş</div>
-      </div>
-      <div class="login-card">
-        <div class="role-selector">
-          <button class="role-btn active" onclick="selectRole('admin')" id="role-admin">
-            <span class="role-icon">👑</span>
-            <span>Yönetici</span>
-          </button>
-          <button class="role-btn" onclick="selectRole('kurye')" id="role-kurye">
-            <span class="role-icon">🛵</span>
-            <span>Kurye</span>
-          </button>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Kullanıcı Adı</label>
-          <input type="text" class="form-input" id="login-user" placeholder="tugsanemen" value="tugsanemen">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Şifre</label>
-          <input type="password" class="form-input" id="login-pass" placeholder="••••••" value="123456">
-        </div>
-        <button class="btn-primary" onclick="doLogin()">Giriş Yap →</button>
-        <div class="login-hint">👤 Admin: tugsanemen / 123456</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ─── MAIN APP ─── -->
-  <div id="main-app" class="screen">
-
-    <!-- TOPBAR -->
-    <div class="topbar">
-      <div class="topbar-brand">
-        <div class="topbar-icon">🏍️</div>
-        <div class="topbar-name">moto<span>hemen</span></div>
-      </div>
-      <div class="topbar-right">
-        <div class="topbar-notif" onclick="showToast('3 yeni bildirim')">
-          🔔
-          <div class="notif-dot"></div>
-        </div>
-        <div class="topbar-avatar" id="user-initial" onclick="goPage('profil')">T</div>
-      </div>
-    </div>
-
-    <!-- CONTENT -->
-    <div class="content">
-
-      <!-- ─ HOME PAGE ─ -->
-      <div id="page-home" class="page active">
-        <div class="section-head" style="margin-bottom:20px">
-          <div>
-            <div style="font-size:13px;color:var(--text-secondary);font-weight:500;margin-bottom:4px">Hoşgeldin 👋</div>
-            <div class="section-title">Filo <span>Özeti</span></div>
-          </div>
-          <div class="section-badge" id="home-date">Bugün</div>
-        </div>
-
-        <!-- Stats -->
-        <div class="stats-grid">
-          <div class="stat-card orange">
-            <div class="stat-card-icon">🏍️</div>
-            <div class="stat-trend up">↑ 3</div>
-            <div class="stat-value">220</div>
-            <div class="stat-label">Toplam Motor</div>
-          </div>
-          <div class="stat-card green">
-            <div class="stat-card-icon">✅</div>
-            <div class="stat-trend up">↑ 5%</div>
-            <div class="stat-value">198</div>
-            <div class="stat-label">Aktif Motor</div>
-          </div>
-          <div class="stat-card blue">
-            <div class="stat-card-icon">👷</div>
-            <div class="stat-trend up">+12</div>
-            <div class="stat-value">215</div>
-            <div class="stat-label">Kurye</div>
-          </div>
-          <div class="stat-card purple">
-            <div class="stat-card-icon">⚠️</div>
-            <div class="stat-trend warn">↑ 2</div>
-            <div class="stat-value">7</div>
-            <div class="stat-label">Bakım Bekleyen</div>
-          </div>
-        </div>
-
-        <!-- Operations -->
-        <div class="section-head">
-          <div class="section-title">Operasyonlar</div>
-        </div>
-        <div class="op-cards">
-          <div class="op-card migros" onclick="goPage('admin')">
-            <div class="op-card-top">
-              <div class="op-dot migros"></div>
-              <div class="op-name">Migros</div>
-            </div>
-            <div class="op-stat-big">130</div>
-            <div class="op-stat-sub">motor aktif</div>
-          </div>
-          <div class="op-card pakettaxi" onclick="goPage('admin')">
-            <div class="op-card-top">
-              <div class="op-dot pakettaxi"></div>
-              <div class="op-name">Pakettaxi</div>
-            </div>
-            <div class="op-stat-big">90</div>
-            <div class="op-stat-sub">motor aktif</div>
-          </div>
-        </div>
-
-        <!-- Alerts -->
-        <div class="section-head">
-          <div class="section-title">Bildirimler</div>
-          <div class="section-badge">3 yeni</div>
-        </div>
-        <div class="card" style="padding:16px">
-          <div class="alert-item danger">
-            <div class="alert-icon">🚨</div>
-            <div class="alert-content">
-              <div class="alert-title">Kritik Arıza</div>
-              <div class="alert-desc">34 ABC 123 — Motor devreye girmiyor</div>
-            </div>
-            <div class="alert-time">5dk</div>
-          </div>
-          <div class="alert-item warning">
-            <div class="alert-icon">🔧</div>
-            <div class="alert-content">
-              <div class="alert-title">Bakım Zamanı</div>
-              <div class="alert-desc">06 XYZ 789 — 1950 km / 2000 km limitine yakın</div>
-            </div>
-            <div class="alert-time">1sa</div>
-          </div>
-          <div class="alert-item info">
-            <div class="alert-icon">📋</div>
-            <div class="alert-content">
-              <div class="alert-title">Anket Tamamlandı</div>
-              <div class="alert-desc">Ali Yılmaz günlük sağlık anketini doldurdu</div>
-            </div>
-            <div class="alert-time">2sa</div>
-          </div>
-        </div>
-
-        <!-- Recent Motors -->
-        <div class="section-head">
-          <div class="section-title">Son Motorlar</div>
-          <div class="section-badge" onclick="goPage('filo')" style="cursor:pointer;color:var(--primary);border-color:var(--primary)">Tümü →</div>
-        </div>
-        <div class="card" style="padding:16px">
-          <div class="motor-item">
-            <div class="motor-avatar kiralık">🏍️</div>
-            <div class="motor-info">
-              <div class="motor-plate">34 ABC 123</div>
-              <div class="motor-driver">Ali Yılmaz · Migros</div>
-              <div class="progress-wrap">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:3px">
-                  <span>1650 km</span><span>2000 km</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill orange" style="width:82%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="motor-status">
-              <span class="status-tag warn">Bakım Yakın</span>
-              <span class="chip kiralık">Kiralık</span>
-            </div>
-          </div>
-          <div class="motor-item">
-            <div class="motor-avatar kurye">🛵</div>
-            <div class="motor-info">
-              <div class="motor-plate">06 XYZ 789</div>
-              <div class="motor-driver">Mehmet Kaya · Pakettaxi</div>
-              <div class="progress-wrap">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:3px">
-                  <span>800 km</span><span>2000 km</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill green" style="width:40%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="motor-status">
-              <span class="status-tag active">Aktif</span>
-              <span class="chip kurye">Kurye</span>
-            </div>
-          </div>
-          <div class="motor-item">
-            <div class="motor-avatar kiralık">🏍️</div>
-            <div class="motor-info">
-              <div class="motor-plate">16 DEF 456</div>
-              <div class="motor-driver">Ayşe Demir · Migros</div>
-              <div class="progress-wrap">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:3px">
-                  <span>1980 km</span><span>2000 km</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill red" style="width:99%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="motor-status">
-              <span class="status-tag danger">Bakım!</span>
-              <span class="chip kiralık">Kiralık</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ─ HEALTH PAGE ─ -->
-      <div id="page-saglik" class="page">
-        <div class="section-head" style="margin-bottom:20px">
-          <div class="section-title">Motor <span>Sağlık</span></div>
-          <div class="section-badge">7 Soru</div>
-        </div>
-
-        <div class="km-card" style="margin-bottom:16px">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <div style="font-size:20px">🏍️</div>
-            <div>
-              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">34 ABC 123</div>
-              <div style="font-size:12px;color:var(--text-secondary)">Günlük Sağlık Anketi</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:12px;margin-top:12px">
-            <div style="flex:1;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;text-align:center">
-              <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;color:var(--primary)" id="health-score">—</div>
-              <div style="font-size:10px;color:var(--text-muted)">Sağlık Skoru</div>
-            </div>
-            <div style="flex:1;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;text-align:center">
-              <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;color:var(--success)" id="survey-answered">0/7</div>
-              <div style="font-size:10px;color:var(--text-muted)">Cevaplanan</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="survey-list">
-          <!-- Populated by JS -->
-        </div>
-
-        <button class="btn-primary" onclick="submitSurvey()" style="margin-top:8px">Anketi Gönder ✓</button>
-      </div>
-
-      <!-- ─ KM PAGE ─ -->
-      <div id="page-km" class="page">
-        <div class="section-head" style="margin-bottom:20px">
-          <div class="section-title">KM <span>Girişi</span></div>
-        </div>
-
-        <div class="km-card">
-          <div style="font-size:13px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">Motor Plakası</div>
-          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">34 ABC 123</div>
-          <div class="km-display">
-            <div><span class="km-current" id="km-display">12,450</span><span class="km-unit">km</span></div>
-            <div class="km-sub">Şu anki sayaç değeri</div>
-          </div>
-          <div class="divider"></div>
-          <div style="font-size:13px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Yeni KM Değeri Gir</div>
-          <div class="km-input-row">
-            <input type="number" class="form-input" id="km-input" placeholder="12500">
-            <button class="btn-secondary" onclick="updateKm()">Kaydet</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">Bakım Durumu</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <div style="font-size:13px;color:var(--text-secondary)">Sonraki Bakım</div>
-            <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--warning)">14,000 km</div>
-          </div>
-          <div class="progress-bar" style="height:8px;margin-bottom:8px">
-            <div class="progress-fill orange" style="width:82%;height:8px;box-shadow:0 0 8px rgba(255,107,26,0.4)"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)">
-            <span>Son Bakım: 12,000 km</span>
-            <span>1,550 km kaldı</span>
-          </div>
-          <div class="divider"></div>
-          <div style="display:flex;gap:10px">
-            <div style="flex:1;background:rgba(255,255,255,0.03);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)">
-              <div style="font-size:16px;margin-bottom:4px">🛢️</div>
-              <div style="font-size:11px;font-weight:700;color:var(--success)">Yapıldı</div>
-              <div style="font-size:10px;color:var(--text-muted)">Yağ Bakımı</div>
-            </div>
-            <div style="flex:1;background:rgba(255,255,255,0.03);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)">
-              <div style="font-size:16px;margin-bottom:4px">🔧</div>
-              <div style="font-size:11px;font-weight:700;color:var(--warning)">Yakın</div>
-              <div style="font-size:10px;color:var(--text-muted)">Genel Bakım</div>
-            </div>
-            <div style="flex:1;background:rgba(255,255,255,0.03);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)">
-              <div style="font-size:16px;margin-bottom:4px">⚙️</div>
-              <div style="font-size:11px;font-weight:700;color:var(--text-muted)">—</div>
-              <div style="font-size:10px;color:var(--text-muted)">Filtre</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">KM Geçmişi</div>
-          <div id="km-history">
-            <div class="motor-item" style="padding:10px 0">
-              <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,229,160,0.1);display:flex;align-items:center;justify-content:center;font-size:16px">📍</div>
-              <div style="flex:1">
-                <div style="font-size:14px;font-weight:600">12,450 km</div>
-                <div style="font-size:11px;color:var(--text-muted)">Bugün, 09:30</div>
-              </div>
-              <div style="font-size:12px;color:var(--success);font-weight:600">+120 km</div>
-            </div>
-            <div class="motor-item" style="padding:10px 0">
-              <div style="width:36px;height:36px;border-radius:10px;background:rgba(26,140,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px">📍</div>
-              <div style="flex:1">
-                <div style="font-size:14px;font-weight:600">12,330 km</div>
-                <div style="font-size:11px;color:var(--text-muted)">Dün, 18:45</div>
-              </div>
-              <div style="font-size:12px;color:var(--success);font-weight:600">+95 km</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ─ ADMIN PAGE ─ -->
-      <div id="page-admin" class="page">
-        <div class="section-head" style="margin-bottom:20px">
-          <div class="section-title">Yönetici <span>Paneli</span></div>
-          <div class="section-badge" id="admin-user-badge">tugsanemen</div>
-        </div>
-
-        <div class="admin-tabs">
-          <button class="admin-tab active" onclick="adminTab(this,'tab-migros')">🟠 Migros</button>
-          <button class="admin-tab" onclick="adminTab(this,'tab-pakettaxi')">🟣 Pakettaxi</button>
-          <button class="admin-tab" onclick="adminTab(this,'tab-filo')">🏍️ Filo</button>
-          <button class="admin-tab" onclick="adminTab(this,'tab-yoneticiler')">👑 Yöneticiler</button>
-          <button class="admin-tab" onclick="adminTab(this,'tab-raporlar')">📊 Raporlar</button>
-        </div>
-
-        <!-- MIGROS TAB -->
-        <div id="tab-migros" class="admin-tab-content">
-          <div class="stats-grid" style="margin-bottom:16px">
-            <div class="stat-card orange">
-              <div class="stat-card-icon">🏍️</div>
-              <div class="stat-value" style="font-size:22px">130</div>
-              <div class="stat-label">Migros Motor</div>
-            </div>
-            <div class="stat-card green">
-              <div class="stat-card-icon">👷</div>
-              <div class="stat-value" style="font-size:22px">125</div>
-              <div class="stat-label">Aktif Kurye</div>
-            </div>
-          </div>
-          <div class="card" style="padding:16px">
-            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">Motor Listesi</div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">34 ABC 123</div>
-                <div class="motor-driver">Ali Yılmaz</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag warn">Bakım Yakın</span>
-                <span class="chip kiralık">Kiralık</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">16 DEF 456</div>
-                <div class="motor-driver">Ayşe Demir</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag danger">Bakım!</span>
-                <span class="chip kiralık">Kiralık</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kurye">🛵</div>
-              <div class="motor-info">
-                <div class="motor-plate">34 GHI 321</div>
-                <div class="motor-driver">Hasan Çelik</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag active">Aktif</span>
-                <span class="chip kurye">Kurye</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PAKETTAXI TAB -->
-        <div id="tab-pakettaxi" class="admin-tab-content" style="display:none">
-          <div class="stats-grid" style="margin-bottom:16px">
-            <div class="stat-card purple">
-              <div class="stat-card-icon">🏍️</div>
-              <div class="stat-value" style="font-size:22px">90</div>
-              <div class="stat-label">PT Motor</div>
-            </div>
-            <div class="stat-card blue">
-              <div class="stat-card-icon">👷</div>
-              <div class="stat-value" style="font-size:22px">90</div>
-              <div class="stat-label">Aktif Kurye</div>
-            </div>
-          </div>
-          <div class="card" style="padding:16px">
-            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">Motor Listesi</div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">06 XYZ 789</div>
-                <div class="motor-driver">Mehmet Kaya</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag active">Aktif</span>
-                <span class="chip kurye">Kurye</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">34 JKL 555</div>
-                <div class="motor-driver">Fatma Arslan</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag active">Aktif</span>
-                <span class="chip kiralık">Kiralık</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FILO TAB -->
-        <div id="tab-filo" class="admin-tab-content" style="display:none">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
-            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
-              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--primary)">220</div>
-              <div style="font-size:11px;color:var(--text-muted)">Toplam</div>
-            </div>
-            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
-              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--secondary)">145</div>
-              <div style="font-size:11px;color:var(--text-muted)">Kiralık</div>
-            </div>
-            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
-              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--migros)">75</div>
-              <div style="font-size:11px;color:var(--text-muted)">Kurye</div>
-            </div>
-          </div>
-          <div class="card" style="padding:16px">
-            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">Tüm Motorlar</div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">34 ABC 123</div>
-                <div class="motor-driver">Ali Yılmaz · Migros</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag warn">Bakım</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kurye">🛵</div>
-              <div class="motor-info">
-                <div class="motor-plate">06 XYZ 789</div>
-                <div class="motor-driver">Mehmet Kaya · PT</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag active">Aktif</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kiralık">🏍️</div>
-              <div class="motor-info">
-                <div class="motor-plate">16 DEF 456</div>
-                <div class="motor-driver">Ayşe Demir · Migros</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag danger">Acil</span>
-              </div>
-            </div>
-            <div class="motor-item">
-              <div class="motor-avatar kurye">🛵</div>
-              <div class="motor-info">
-                <div class="motor-plate">34 GHI 321</div>
-                <div class="motor-driver">Hasan Çelik · Migros</div>
-              </div>
-              <div class="motor-status">
-                <span class="status-tag idle">Boşta</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- YONETICILER TAB -->
-        <div id="tab-yoneticiler" class="admin-tab-content" style="display:none">
-          <div class="mgmt-card">
-            <div class="mgmt-avatar" style="background:linear-gradient(135deg,var(--primary),#ff8a40);color:white">T</div>
-            <div class="mgmt-info">
-              <div class="mgmt-name">tugsanemen</div>
-              <div class="mgmt-meta">Ana Yönetici · Tüm Yetkiler</div>
-            </div>
-            <div style="font-size:11px;font-weight:600;padding:4px 10px;background:rgba(255,107,26,0.15);border-radius:99px;color:var(--primary)">ANA</div>
-          </div>
-          <div class="mgmt-card">
-            <div class="mgmt-avatar" style="background:rgba(26,140,255,0.2);color:var(--secondary)">M</div>
-            <div class="mgmt-info">
-              <div class="mgmt-name">migros_yonetici</div>
-              <div class="mgmt-meta">Migros Operasyon · Okuma/Yazma</div>
-            </div>
-            <div class="mgmt-actions">
-              <button class="mgmt-btn">✏️</button>
-              <button class="mgmt-btn delete" onclick="showToast('Yönetici silindi')">🗑️</button>
-            </div>
-          </div>
-          <div class="mgmt-card">
-            <div class="mgmt-avatar" style="background:rgba(168,85,247,0.2);color:var(--pakettaxi)">P</div>
-            <div class="mgmt-info">
-              <div class="mgmt-name">pt_yonetici</div>
-              <div class="mgmt-meta">Pakettaxi Operasyon · Okuma/Yazma</div>
-            </div>
-            <div class="mgmt-actions">
-              <button class="mgmt-btn">✏️</button>
-              <button class="mgmt-btn delete" onclick="showToast('Yönetici silindi')">🗑️</button>
-            </div>
-          </div>
-          <button class="btn-primary" style="margin-top:12px" onclick="showToast('Yeni yönetici ekleme formu açıldı')">+ Yönetici Ekle</button>
-        </div>
-
-        <!-- RAPORLAR TAB -->
-        <div id="tab-raporlar" class="admin-tab-content" style="display:none">
-          <div class="card">
-            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px">Aylık Özet — Mart 2026</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-                <div style="font-size:24px;font-weight:800;font-family:'Syne',sans-serif;color:var(--primary)">147,230</div>
-                <div style="font-size:10px;color:var(--text-muted)">Toplam KM</div>
-              </div>
-              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-                <div style="font-size:24px;font-weight:800;font-family:'Syne',sans-serif;color:var(--success)">34</div>
-                <div style="font-size:10px;color:var(--text-muted)">Bakım Yapılan</div>
-              </div>
-              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-                <div style="font-size:24px;font-weight:800;font-family:'Syne',sans-serif;color:var(--warning)">7</div>
-                <div style="font-size:10px;color:var(--text-muted)">Arıza</div>
-              </div>
-              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-                <div style="font-size:24px;font-weight:800;font-family:'Syne',sans-serif;color:var(--secondary)">97%</div>
-                <div style="font-size:10px;color:var(--text-muted)">Aktiflik Oranı</div>
-              </div>
-            </div>
-            <div class="divider"></div>
-            <button class="btn-secondary" style="width:100%" onclick="showToast('Rapor PDF olarak indirildi')">📊 PDF Rapor İndir</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ─ PROFIL PAGE ─ -->
-      <div id="page-profil" class="page">
-        <div class="section-head" style="margin-bottom:20px">
-          <div class="section-title">Profil & <span>Ayarlar</span></div>
-        </div>
-
-        <div class="profile-hero">
-          <div class="profile-avatar-big" id="profile-avatar">T</div>
-          <div class="profile-name" id="profile-name">tugsanemen</div>
-          <div class="profile-role-tag" id="profile-role">👑 Ana Yönetici</div>
-          <div class="profile-stats">
-            <div class="profile-stat">
-              <div class="profile-stat-val">220</div>
-              <div class="profile-stat-lbl">Motor</div>
-            </div>
-            <div class="profile-stat">
-              <div class="profile-stat-val">215</div>
-              <div class="profile-stat-lbl">Kurye</div>
-            </div>
-            <div class="profile-stat">
-              <div class="profile-stat-val">∞</div>
-              <div class="profile-stat-lbl">Yetki</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="padding:8px 16px">
-          <div class="settings-item">
-            <div class="settings-icon" style="background:rgba(255,107,26,0.15)">👤</div>
-            <div class="settings-text">
-              <div class="settings-label">Profil Düzenle</div>
-              <div class="settings-desc">Ad, şifre ve bilgileri güncelle</div>
-            </div>
-            <div class="settings-arrow">›</div>
-          </div>
-          <div class="settings-item">
-            <div class="settings-icon" style="background:rgba(26,140,255,0.15)">🔔</div>
-            <div class="settings-text">
-              <div class="settings-label">Bildirimler</div>
-              <div class="settings-desc">Uyarı ve bildirim tercihleri</div>
-            </div>
-            <div class="settings-arrow">›</div>
-          </div>
-          <div class="settings-item">
-            <div class="settings-icon" style="background:rgba(0,229,160,0.15)">🔒</div>
-            <div class="settings-text">
-              <div class="settings-label">Güvenlik</div>
-              <div class="settings-desc">Şifre ve 2FA ayarları</div>
-            </div>
-            <div class="settings-arrow">›</div>
-          </div>
-          <div class="settings-item">
-            <div class="settings-icon" style="background:rgba(168,85,247,0.15)">📱</div>
-            <div class="settings-text">
-              <div class="settings-label">Uygulama Ayarları</div>
-              <div class="settings-desc">Tema, dil ve görünüm</div>
-            </div>
-            <div class="settings-arrow">›</div>
-          </div>
-        </div>
-
-        <div class="card" style="padding:8px 16px">
-          <div class="settings-item" onclick="doLogout()">
-            <div class="settings-icon" style="background:rgba(255,77,106,0.15)">🚪</div>
-            <div class="settings-text">
-              <div class="settings-label" style="color:var(--danger)">Çıkış Yap</div>
-              <div class="settings-desc">Hesabından çıkış yap</div>
-            </div>
-            <div class="settings-arrow" style="color:var(--danger)">›</div>
-          </div>
-        </div>
-
-        <div style="text-align:center;padding:20px;font-size:11px;color:var(--text-muted)">
-          Motohemen Filo v2.0 · © 2026
-        </div>
-      </div>
-
-    </div><!-- /content -->
-
-    <!-- BOTTOM NAV -->
-    <div class="bottom-nav">
-      <div class="nav-item active" id="nav-home" onclick="goPage('home')">
-        <div class="nav-icon">🏠</div>
-        <div class="nav-label">Ana Sayfa</div>
-      </div>
-      <div class="nav-item" id="nav-saglik" onclick="goPage('saglik')">
-        <div class="nav-icon">❤️</div>
-        <div class="nav-label">Sağlık</div>
-      </div>
-      <div class="nav-item" id="nav-km" onclick="goPage('km')">
-        <div class="nav-icon">📍</div>
-        <div class="nav-label">KM Gir</div>
-      </div>
-      <div class="nav-item" id="nav-admin" onclick="goPage('admin')">
-        <div class="nav-icon">⚙️</div>
-        <div class="nav-label">Yönetici</div>
-      </div>
-      <div class="nav-item" id="nav-profil" onclick="goPage('profil')">
-        <div class="nav-icon">👤</div>
-        <div class="nav-label">Profil</div>
-      </div>
-    </div>
-
-  </div><!-- /main-app -->
-</div><!-- /app -->
 
 <script>
-// ─── STATE ───
-let currentRole = 'admin';
-let currentPage = 'home';
-let surveyAnswers = {};
-const surveyQuestions = [
-  'Motor soğutma sistemi normal çalışıyor mu?',
-  'Fren sistemi düzgün çalışıyor mu?',
-  'Motor yağ seviyesi yeterli mi?',
-  'Lastik basıncı normal aralıkta mı?',
-  'Işık ve sinyal sistemleri çalışıyor mu?',
-  'Motor sesi normal mi? Anormal titreşim var mı?',
-  'Güvenlik ekipmanları (kask, yelek) tam ve eksiksiz mi?'
-];
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let uploadedImage = null;
+let plateRegion = null;
 
-// ─── INIT ───
-window.addEventListener('load', () => {
-  const now = new Date();
-  const dateEl = document.getElementById('home-date');
-  if(dateEl) dateEl.textContent = now.toLocaleDateString('tr-TR', {day:'numeric',month:'long'});
-  buildSurvey();
-
-  setTimeout(() => {
-    const splash = document.getElementById('splash');
-    splash.classList.add('hidden');
-    setTimeout(() => {
-      splash.style.display = 'none';
-      showScreen('login-screen');
-    }, 600);
-  }, 2400);
+// ─────────────────────────────────────────────
+//  DRAG & DROP
+// ─────────────────────────────────────────────
+const uploadArea = document.getElementById('upload-area');
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) handleFile(file);
+});
+document.getElementById('file-input').addEventListener('change', e => {
+  if (e.target.files[0]) handleFile(e.target.files[0]);
 });
 
-// ─── SCREEN ───
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+// ─────────────────────────────────────────────
+//  FILE HANDLER
+// ─────────────────────────────────────────────
+function handleFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      uploadedImage = img;
+      drawOriginal(img);
+      document.getElementById('preview-section').classList.add('active');
+      document.getElementById('btn-analyze').classList.add('active');
+      document.getElementById('result-section').style.display = 'none';
+      document.getElementById('result-section').classList.remove('active');
+      document.getElementById('loading').classList.remove('active');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
-// ─── LOGIN ───
-function selectRole(role) {
-  currentRole = role;
-  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('role-' + role).classList.add('active');
+// ─────────────────────────────────────────────
+//  DRAW ORIGINAL
+// ─────────────────────────────────────────────
+function drawOriginal(img) {
+  const canvas = document.getElementById('original-canvas');
+  const maxW = canvas.parentElement.clientWidth;
+  const ratio = img.height / img.width;
+  canvas.width = maxW;
+  canvas.height = Math.min(maxW * ratio, 320);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 }
 
-function doLogin() {
-  const user = document.getElementById('login-user').value.trim();
-  const pass = document.getElementById('login-pass').value.trim();
-  if (!user || !pass) { showToast('⚠️ Bilgileri doldurun'); return; }
-  if (currentRole === 'admin' && user === 'tugsanemen' && pass === '123456') {
-    showScreen('main-app');
-    goPage('home');
-    showToast('✅ Hoşgeldin, tugsanemen!');
-  } else if (currentRole === 'kurye') {
-    showScreen('main-app');
-    goPage('home');
-    showToast('✅ Kurye paneline hoşgeldin!');
-  } else {
-    showToast('❌ Hatalı kullanıcı adı veya şifre');
+// ─────────────────────────────────────────────
+//  PLATE DETECTION — heuristic edge + bright-band scan
+// ─────────────────────────────────────────────
+function detectPlate(img) {
+  const offscreen = document.createElement('canvas');
+  const scale = Math.min(1, 800 / img.width);
+  offscreen.width = img.width * scale;
+  offscreen.height = img.height * scale;
+  const ctx = offscreen.getContext('2d');
+  ctx.drawImage(img, 0, 0, offscreen.width, offscreen.height);
+  const data = ctx.getImageData(0, 0, offscreen.width, offscreen.height);
+  const W = offscreen.width, H = offscreen.height;
+
+  // Convert to grayscale
+  const gray = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    gray[i] = 0.299 * data.data[i*4] + 0.587 * data.data[i*4+1] + 0.114 * data.data[i*4+2];
   }
+
+  // Horizontal Sobel edge magnitude
+  const edges = new Float32Array(W * H);
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const gx = -gray[(y-1)*W+(x-1)] + gray[(y-1)*W+(x+1)]
+                 - 2*gray[y*W+(x-1)] + 2*gray[y*W+(x+1)]
+                 - gray[(y+1)*W+(x-1)] + gray[(y+1)*W+(x+1)];
+      const gy = -gray[(y-1)*W+(x-1)] - 2*gray[(y-1)*W+x] - gray[(y-1)*W+(x+1)]
+                 + gray[(y+1)*W+(x-1)] + 2*gray[(y+1)*W+x] + gray[(y+1)*W+(x+1)];
+      edges[y*W+x] = Math.sqrt(gx*gx + gy*gy);
+    }
+  }
+
+  // Scan horizontal bands for high-edge rows
+  const rowEdge = new Float32Array(H);
+  for (let y = 0; y < H; y++) {
+    let s = 0;
+    for (let x = 0; x < W; x++) s += edges[y*W+x];
+    rowEdge[y] = s / W;
+  }
+
+  // Find best band (~5-15% of height)
+  const minH = Math.floor(H * 0.04), maxH = Math.floor(H * 0.18);
+  let bestScore = -1, bestY1 = 0, bestY2 = 0;
+  for (let y1 = 0; y1 < H - minH; y1++) {
+    for (let bh = minH; bh <= maxH && y1 + bh < H; bh += 2) {
+      let s = 0;
+      for (let y = y1; y < y1 + bh; y++) s += rowEdge[y];
+      s /= bh;
+      if (s > bestScore) { bestScore = s; bestY1 = y1; bestY2 = y1 + bh; }
+    }
+  }
+
+  // Scan columns in that band for high-edge columns
+  const colEdge = new Float32Array(W);
+  for (let x = 0; x < W; x++) {
+    let s = 0;
+    for (let y = bestY1; y < bestY2; y++) s += edges[y*W+x];
+    colEdge[x] = s / (bestY2 - bestY1);
+  }
+
+  // Find best horizontal span (~15-50% of width)
+  const minW2 = Math.floor(W * 0.15), maxW2 = Math.floor(W * 0.6);
+  let bestCS = -1, bestX1 = 0, bestX2 = 0;
+  for (let x1 = 0; x1 < W - minW2; x1++) {
+    for (let bw = minW2; bw <= maxW2 && x1 + bw < W; bw += 4) {
+      let s = 0;
+      for (let x = x1; x < x1 + bw; x++) s += colEdge[x];
+      s /= bw;
+      if (s > bestCS) { bestCS = s; bestX1 = x1; bestX2 = x1 + bw; }
+    }
+  }
+
+  return {
+    x: bestX1 / scale,
+    y: bestY1 / scale,
+    w: (bestX2 - bestX1) / scale,
+    h: (bestY2 - bestY1) / scale,
+    scale,
+    edgeScore: bestScore,
+    gray, W, H, edges, data: data.data, offW: W, offH: H
+  };
 }
 
-// ─── PAGE NAV ───
-function goPage(page) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  const pageEl = document.getElementById('page-' + page);
-  const navEl = document.getElementById('nav-' + page);
-  if (pageEl) pageEl.classList.add('active');
-  if (navEl) navEl.classList.add('active');
-  currentPage = page;
+// ─────────────────────────────────────────────
+//  DRAW PLATE REGION
+// ─────────────────────────────────────────────
+function drawPlateRegion(img, region) {
+  const canvas = document.getElementById('plate-canvas');
+  const PAD = 24;
+  const srcX = Math.max(0, region.x - PAD);
+  const srcY = Math.max(0, region.y - PAD);
+  const srcW = Math.min(img.width - srcX, region.w + PAD*2);
+  const srcH = Math.min(img.height - srcY, region.h + PAD*2);
+  const maxW = canvas.parentElement.clientWidth;
+  const ratio = srcH / srcW;
+  canvas.width = maxW;
+  canvas.height = Math.min(maxW * ratio, 220);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
+  // Draw highlight rect
+  const rx = (PAD / srcW) * canvas.width;
+  const ry = (PAD / srcH) * canvas.height;
+  const rw = (region.w / srcW) * canvas.width;
+  const rh = (region.h / srcH) * canvas.height;
+  ctx.strokeStyle = '#00f5a0';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 3]);
+  ctx.strokeRect(rx, ry, rw, rh);
+  // Corner accents
+  const cs = 12;
+  ctx.setLineDash([]);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#00f5a0';
+  [[rx, ry], [rx+rw, ry], [rx, ry+rh], [rx+rw, ry+rh]].forEach(([cx, cy], i) => {
+    ctx.beginPath();
+    const dx = i % 2 === 0 ? 1 : -1;
+    const dy = i < 2 ? 1 : -1;
+    ctx.moveTo(cx, cy + dy*cs); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx*cs, cy);
+    ctx.stroke();
+  });
+  document.getElementById('plate-region-info').textContent =
+    `Plaka bölgesi: x=${Math.round(region.x)} y=${Math.round(region.y)} · ${Math.round(region.w)}×${Math.round(region.h)}px`;
 }
 
-// ─── ADMIN TABS ───
-function adminTab(btn, tabId) {
-  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.admin-tab-content').forEach(t => t.style.display = 'none');
-  btn.classList.add('active');
-  document.getElementById(tabId).style.display = 'block';
+// ─────────────────────────────────────────────
+//  FEATURE EXTRACTION
+// ─────────────────────────────────────────────
+function extractFeatures(img, region) {
+  const offscreen = document.createElement('canvas');
+  const RW = Math.max(8, Math.round(region.w)), RH = Math.max(8, Math.round(region.h));
+  offscreen.width = RW; offscreen.height = RH;
+  const ctx = offscreen.getContext('2d');
+  ctx.drawImage(img, region.x, region.y, region.w, region.h, 0, 0, RW, RH);
+  const d = ctx.getImageData(0, 0, RW, RH).data;
+  const N = RW * RH;
+
+  let rSum=0,gSum=0,bSum=0;
+  let rVar=0,gVar=0,bVar=0;
+  let satSum=0;
+  const hist = new Float32Array(64);
+
+  for (let i = 0; i < N; i++) {
+    const r=d[i*4], g=d[i*4+1], b=d[i*4+2];
+    rSum+=r; gSum+=g; bSum+=b;
+    const bv = Math.floor(((r+g+b)/3)/4);
+    hist[Math.min(63,bv)]++;
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+    satSum += mx>0 ? (mx-mn)/mx : 0;
+  }
+  const rM=rSum/N, gM=gSum/N, bM=bSum/N;
+  for (let i=0; i<N; i++) {
+    rVar+=Math.pow(d[i*4]-rM,2);
+    gVar+=Math.pow(d[i*4+1]-gM,2);
+    bVar+=Math.pow(d[i*4+2]-bM,2);
+  }
+  rVar/=N; gVar/=N; bVar/=N;
+
+  // Noise estimation (Laplacian variance)
+  let lapVar = 0;
+  for (let y=1;y<RH-1;y++) for (let x=1;x<RW-1;x++) {
+    const grayPx = px => 0.299*d[px*4]+0.587*d[px*4+1]+0.114*d[px*4+2];
+    const lap = -grayPx((y-1)*RW+x) - grayPx((y+1)*RW+x) - grayPx(y*RW+(x-1)) - grayPx(y*RW+(x+1)) + 4*grayPx(y*RW+x);
+    lapVar += lap*lap;
+  }
+  lapVar /= ((RH-2)*(RW-2));
+
+  // Color uniformity (% of pixels near mean)
+  let uniform = 0;
+  for (let i=0;i<N;i++) {
+    const dr=Math.abs(d[i*4]-rM), dg=Math.abs(d[i*4+1]-gM), db=Math.abs(d[i*4+2]-bM);
+    if (dr<25 && dg<25 && db<25) uniform++;
+  }
+  uniform /= N;
+
+  // Compression artifact score (8x8 block variance diff)
+  let blockScore = 0, blockCount = 0;
+  for (let by=0;by<RH-8;by+=8) for (let bx=0;bx<RW-8;bx+=8) {
+    let s=0;
+    for (let y=by;y<by+8;y++) for (let x=bx;x<bx+8;x++) {
+      const g=(d[((y*RW+x)*4)]+d[((y*RW+x)*4+1)]+d[((y*RW+x)*4+2)])/3;
+      s+=g;
+    }
+    blockScore+=s/64; blockCount++;
+  }
+
+  return {
+    meanR: rM, meanG: gM, meanB: bM,
+    varR: rVar, varG: gVar, varB: bVar,
+    meanSat: satSum/N,
+    lapVar,
+    uniformity: uniform,
+    brightness: (rM+gM+bM)/3,
+    contrast: Math.sqrt((rVar+gVar+bVar)/3),
+    edgeScore: region.edgeScore || 0,
+    hist,
+    W: RW, H: RH
+  };
 }
 
-// ─── SURVEY ───
-function buildSurvey() {
-  const list = document.getElementById('survey-list');
-  if (!list) return;
-  list.innerHTML = surveyQuestions.map((q, i) => `
-    <div class="survey-item">
-      <div class="survey-q"><span style="color:var(--primary);font-weight:700">${i+1}.</span> ${q}</div>
-      <div class="survey-btns">
-        <button class="survey-btn yes" onclick="answerSurvey(${i},'yes',this)">✅ Evet</button>
-        <button class="survey-btn no" onclick="answerSurvey(${i},'no',this)">❌ Hayır</button>
+// ─────────────────────────────────────────────
+//  SCORING ENGINE
+// ─────────────────────────────────────────────
+function scorePlate(feat, region) {
+  const logs = [];
+  let fakeScore = 0;   // 0-100
+
+  // 1) Uniformity — APP plates tend to have very uniform yellow/white backgrounds
+  const uni = feat.uniformity;
+  if (uni > 0.75) {
+    fakeScore += 22;
+    logs.push({ cls: 'warn', msg: `Renk tekdüzeliği yüksek (${(uni*100).toFixed(1)}%) — dijital arka plan izleri` });
+  } else if (uni > 0.55) {
+    fakeScore += 10;
+    logs.push({ cls: 'warn', msg: `Orta düzey tekdüzelik (${(uni*100).toFixed(1)}%)` });
+  } else {
+    logs.push({ cls: 'ok', msg: `Renk dağılımı doğal görünüyor (${(uni*100).toFixed(1)}%)` });
+  }
+
+  // 2) Laplacian variance — real plates have noise/grain; screen-printed images are smooth
+  const lv = feat.lapVar;
+  if (lv < 80) {
+    fakeScore += 20;
+    logs.push({ cls: 'err', msg: `Gürültü seviyesi çok düşük (${lv.toFixed(1)}) — ekran/dijital baskı şüphesi` });
+  } else if (lv < 200) {
+    fakeScore += 8;
+    logs.push({ cls: 'warn', msg: `Düşük gürültü seviyesi (${lv.toFixed(1)})` });
+  } else {
+    logs.push({ cls: 'ok', msg: `Doğal gürültü seviyesi tespit edildi (${lv.toFixed(1)})` });
+  }
+
+  // 3) Saturation — APP/screen plates often have oversaturated yellow
+  const sat = feat.meanSat;
+  if (sat > 0.82) {
+    fakeScore += 18;
+    logs.push({ cls: 'err', msg: `Aşırı doygunluk (${(sat*100).toFixed(1)}%) — ekran renk profili` });
+  } else if (sat > 0.65) {
+    fakeScore += 6;
+    logs.push({ cls: 'warn', msg: `Yüksek renk doygunluğu (${(sat*100).toFixed(1)}%)` });
+  } else {
+    logs.push({ cls: 'ok', msg: `Doğal renk doygunluğu (${(sat*100).toFixed(1)}%)` });
+  }
+
+  // 4) Brightness — phone/tablet screens are brighter
+  const br = feat.brightness;
+  if (br > 210) {
+    fakeScore += 15;
+    logs.push({ cls: 'err', msg: `Aşırı parlak bölge (${br.toFixed(0)}/255) — ekran parlaması` });
+  } else if (br > 185) {
+    fakeScore += 6;
+    logs.push({ cls: 'warn', msg: `Yüksek parlaklık (${br.toFixed(0)}/255)` });
+  } else {
+    logs.push({ cls: 'ok', msg: `Normal parlaklık değeri (${br.toFixed(0)}/255)` });
+  }
+
+  // 5) Contrast — real plates under sunlight have varying contrast; screen is flat
+  const con = feat.contrast;
+  if (con < 18) {
+    fakeScore += 12;
+    logs.push({ cls: 'err', msg: `Çok düşük kontrast (${con.toFixed(1)}) — düz ekran yüzeyi` });
+  } else if (con < 30) {
+    fakeScore += 4;
+    logs.push({ cls: 'warn', msg: `Düşük kontrast (${con.toFixed(1)})` });
+  } else {
+    logs.push({ cls: 'ok', msg: `Sağlıklı kontrast değeri (${con.toFixed(1)})` });
+  }
+
+  // 6) Aspect ratio check — TR plates are roughly 52x11 cm → ~4.7:1
+  const ar = region.w / region.h;
+  if (ar < 2.0 || ar > 7.5) {
+    fakeScore += 8;
+    logs.push({ cls: 'warn', msg: `Olağandışı en-boy oranı (${ar.toFixed(2)}) — TR plakası genelde 4-5:1` });
+  } else {
+    logs.push({ cls: 'ok', msg: `En-boy oranı normal (${ar.toFixed(2)})` });
+  }
+
+  // 7) Color channel balance — TR yellow plates: R≈220, G≈200, B≈50
+  const rb = feat.meanR - feat.meanB;
+  if (feat.brightness > 160 && rb > 140) {
+    // Very yellow & bright → could be APP
+    fakeScore += 5;
+    logs.push({ cls: 'warn', msg: `Sarı-baskın renk profili (R-B=${rb.toFixed(0)}) — dijital sarı şüphesi` });
+  }
+
+  fakeScore = Math.min(100, fakeScore);
+  const originalScore = 100 - fakeScore;
+
+  return { fakeScore, originalScore, logs };
+}
+
+// ─────────────────────────────────────────────
+//  MAIN ANALYSIS
+// ─────────────────────────────────────────────
+async function runAnalysis() {
+  if (!uploadedImage) return;
+  const btn = document.getElementById('btn-analyze');
+  btn.disabled = true;
+  document.getElementById('result-section').classList.remove('active');
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('loading').classList.add('active');
+
+  const steps = [
+    'Görüntü normalize ediliyor...',
+    'Kenar tespiti yapılıyor (Sobel)...',
+    'Plaka bölgesi belirleniyor...',
+    'Piksel özellikleri çıkarılıyor...',
+    'Orijinallik skoru hesaplanıyor...',
+    'Sonuç hazırlanıyor...'
+  ];
+  const stepEl = document.getElementById('loading-step');
+
+  for (let i = 0; i < steps.length; i++) {
+    stepEl.textContent = steps[i];
+    await sleep(320 + Math.random() * 200);
+  }
+
+  // Detect plate
+  plateRegion = detectPlate(uploadedImage);
+  drawPlateRegion(uploadedImage, plateRegion);
+
+  // Extract + score
+  const feat = extractFeatures(uploadedImage, plateRegion);
+  const { fakeScore, originalScore, logs } = scorePlate(feat, plateRegion);
+
+  // Show result
+  document.getElementById('loading').classList.remove('active');
+  showResult(fakeScore, originalScore, logs, feat, plateRegion);
+  btn.disabled = false;
+}
+
+// ─────────────────────────────────────────────
+//  SHOW RESULT
+// ─────────────────────────────────────────────
+function showResult(fakeScore, originalScore, logs, feat, region) {
+  const card = document.getElementById('result-card');
+  const rs = document.getElementById('result-section');
+  rs.style.display = 'block';
+  rs.classList.add('active');
+
+  let verdict, cls, icon, pct, scoreLabel;
+  if (fakeScore >= 55) {
+    verdict = 'APP PLAKA — Şüpheli';
+    cls = 'fake'; icon = '⚠️';
+    pct = fakeScore;
+    scoreLabel = 'APP Olasılığı';
+  } else if (fakeScore >= 35) {
+    verdict = 'Belirsiz — İnceleme Gerekli';
+    cls = 'uncertain'; icon = '🔎';
+    pct = fakeScore;
+    scoreLabel = 'Şüphe Skoru';
+  } else {
+    verdict = 'ORİJİNAL PLAKA';
+    cls = 'original'; icon = '✅';
+    pct = originalScore;
+    scoreLabel = 'Orijinallik Güveni';
+  }
+
+  card.className = `result-card ${cls}`;
+  document.getElementById('verdict-icon').textContent = icon;
+  document.getElementById('verdict-label').textContent = cls === 'original' ? 'SONUÇ: ORİJİNAL' : cls === 'fake' ? 'SONUÇ: ŞÜPHELİ' : 'SONUÇ: BELİRSİZ';
+  document.getElementById('verdict-title').textContent = verdict;
+  document.getElementById('score-label-text').textContent = scoreLabel;
+  document.getElementById('score-pct').textContent = `${pct}%`;
+  document.getElementById('score-bar').style.width = '0%';
+  setTimeout(() => {
+    document.getElementById('score-bar').style.width = `${pct}%`;
+  }, 100);
+
+  // Metrics
+  const ar = (region.w / region.h).toFixed(2);
+  const metrics = [
+    { name: 'Gürültü (LapVar)', val: feat.lapVar.toFixed(1), cls: feat.lapVar > 200 ? 'good' : feat.lapVar > 80 ? 'warn' : 'bad' },
+    { name: 'Tekdüzelik', val: (feat.uniformity*100).toFixed(1)+'%', cls: feat.uniformity < 0.55 ? 'good' : feat.uniformity < 0.75 ? 'warn' : 'bad' },
+    { name: 'Doygunluk', val: (feat.meanSat*100).toFixed(1)+'%', cls: feat.meanSat < 0.65 ? 'good' : feat.meanSat < 0.82 ? 'warn' : 'bad' },
+    { name: 'Parlaklık', val: feat.brightness.toFixed(0)+'/255', cls: feat.brightness < 185 ? 'good' : feat.brightness < 210 ? 'warn' : 'bad' },
+    { name: 'Kontrast', val: feat.contrast.toFixed(1), cls: feat.contrast > 30 ? 'good' : feat.contrast > 18 ? 'warn' : 'bad' },
+    { name: 'En/Boy Oranı', val: ar, cls: (ar>2&&ar<7.5) ? 'good' : 'warn' },
+  ];
+  const grid = document.getElementById('metrics-grid');
+  grid.innerHTML = metrics.map(m => `
+    <div class="metric-item">
+      <div class="metric-name">${m.name}</div>
+      <div class="metric-val ${m.cls}">${m.val}</div>
+    </div>`).join('');
+
+  // Plate box
+  document.getElementById('plate-box-wrapper').innerHTML = `
+    <div class="plate-box">
+      <div>
+        <div class="plate-label">Tespit Edilen Bölge</div>
+        <div class="plate-text">${Math.round(region.w)} × ${Math.round(region.h)} px</div>
       </div>
-    </div>
-  `).join('');
+      <div style="width:1px;height:36px;background:var(--border)"></div>
+      <div>
+        <div class="plate-label">APP Skoru</div>
+        <div class="plate-text">${fakeScore}/100</div>
+      </div>
+    </div>`;
+
+  // Log
+  const logEl = document.getElementById('analysis-log');
+  let logHTML = '';
+  const now = new Date();
+  logs.forEach((l, i) => {
+    const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()+i).padStart(2,'0')}`;
+    logHTML += `<div class="log-line"><span class="log-time">[${t}]</span><span class="log-${l.cls}">${l.msg}</span></div>`;
+  });
+  logHTML += `<div class="log-line"><span class="log-time">[DONE]</span><span class="${cls==='original'?'log-ok':cls==='fake'?'log-err':'log-warn'}">→ ${verdict} (skor: ${pct}%)</span></div>`;
+  logEl.innerHTML = logHTML;
+  logEl.scrollTop = logEl.scrollHeight;
+
+  rs.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function answerSurvey(idx, val, btn) {
-  surveyAnswers[idx] = val;
-  const item = btn.closest('.survey-item');
-  item.querySelectorAll('.survey-btn').forEach(b => { b.classList.remove('selected'); });
-  btn.classList.add('selected');
-  const answered = Object.keys(surveyAnswers).length;
-  document.getElementById('survey-answered').textContent = answered + '/7';
-  const yesCount = Object.values(surveyAnswers).filter(v => v === 'yes').length;
-  const score = Math.round((yesCount / answered) * 100);
-  const scoreEl = document.getElementById('health-score');
-  scoreEl.textContent = score + '%';
-  scoreEl.style.color = score >= 80 ? 'var(--success)' : score >= 50 ? 'var(--warning)' : 'var(--danger)';
+// ─────────────────────────────────────────────
+//  RESET
+// ─────────────────────────────────────────────
+function resetAll() {
+  uploadedImage = null; plateRegion = null;
+  document.getElementById('file-input').value = '';
+  document.getElementById('preview-section').classList.remove('active');
+  document.getElementById('btn-analyze').classList.remove('active');
+  document.getElementById('result-section').classList.remove('active');
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('loading').classList.remove('active');
+  document.getElementById('plate-region-info').textContent = 'Plaka bölgesi aranıyor...';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function submitSurvey() {
-  const answered = Object.keys(surveyAnswers).length;
-  if (answered < 7) { showToast('⚠️ Tüm soruları cevaplayın (' + answered + '/7)'); return; }
-  showToast('✅ Sağlık anketi gönderildi!');
-  setTimeout(() => { surveyAnswers = {}; buildSurvey(); document.getElementById('survey-answered').textContent = '0/7'; document.getElementById('health-score').textContent = '—'; }, 1500);
-}
-
-// ─── KM ───
-function updateKm() {
-  const val = document.getElementById('km-input').value;
-  if (!val || isNaN(val)) { showToast('⚠️ Geçerli bir KM değeri girin'); return; }
-  const formatted = parseInt(val).toLocaleString('tr-TR');
-  document.getElementById('km-display').textContent = formatted;
-  document.getElementById('km-input').value = '';
-  const hist = document.getElementById('km-history');
-  const newEntry = document.createElement('div');
-  newEntry.className = 'motor-item';
-  newEntry.style.padding = '10px 0';
-  newEntry.innerHTML = `
-    <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,107,26,0.1);display:flex;align-items:center;justify-content:center;font-size:16px">📍</div>
-    <div style="flex:1"><div style="font-size:14px;font-weight:600">${formatted} km</div><div style="font-size:11px;color:var(--text-muted)">Az önce</div></div>
-    <div style="font-size:12px;color:var(--primary);font-weight:600">Yeni</div>
-  `;
-  hist.prepend(newEntry);
-  showToast('✅ KM güncellendi: ' + formatted);
-}
-
-// ─── LOGOUT ───
-function doLogout() {
-  showScreen('login-screen');
-  showToast('👋 Çıkış yapıldı');
-}
-
-// ─── TOAST ───
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 </script>
 </body>
 </html>
